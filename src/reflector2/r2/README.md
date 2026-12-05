@@ -49,14 +49,11 @@ python -m reflector2.r2 --arcade --game ar25
 
 ## OpenAI models
 
-Load the existing key without copying it into this repository, then select a
+Set your own API key in the shell without copying it into this repository, then select a
 profile and an exact model ID:
 
 ```bash
-set -a
-source ~/inhambu/.env
-set +a
-
+# Set OPENAI_API_KEY in your shell before running this command.
 python -m reflector2.r2 --arcade --game ar25 \
   --model-profile openai-gpt-5.6 \
   --model gpt-5.6-terra

@@ -1,9 +1,13 @@
-# Reflector-II scores
+# Reflector II: historical scores
+
+> This ledger records earlier PCW and frozen policy results. The current
+> R2.2 evidence is summarized in the [project README](README.md); do not
+> attribute older Kaggle or development results to R2.2.
 
 > **Target: Kaggle public score > 1.00.**  Best measured Kaggle public score:
-> **0.02**.  Current main solver: **Parallel Cognitive Workspace v1.16**.
+> **0.02**.  Archived solver: **Parallel Cognitive Workspace v1.16**.
 > Its verified local result is **ar25 level 1 in 38 actions**, against an
-> R2-only control that completed **0 levels in 64 actions**.  The current main
+> R2-only control that completed **0 levels in 64 actions**.  That PCW
 > solver has **not yet been submitted to Kaggle**, so its Kaggle score is
 > unknown and must not be reported as 0.02.
 
@@ -16,9 +20,9 @@ Last evidence audit: 2026-08-09.
 | Kaggle target | **> 1.00** | Required breakthrough threshold |
 | Best measured Kaggle public submission | **0.02** | Submission `55226491`, older frozen v164 broad policy |
 | Later measured Kaggle submission | 0.01 | Submission `55312436`, v168 regression |
-| Current main: PCW v1.16 shared R2+Qwen | **ar25 L1 @ 38 actions** | Fresh paired development regression; exact causal gate passed |
+| Archived PCW v1.16 shared R2+Qwen | **ar25 L1 @ 38 actions** | Fresh paired development regression; exact causal gate passed |
 | PCW v1.16 R2-only control | ar25 L0 @ 64 actions | Same initial observation; exact replay |
-| Broadest public development sweep | **16/25 games reached L1** | Online capability-registry development; not held-out and not current main |
+| Broadest public development sweep | **16/25 games reached L1** | Online capability-registry development; not held-out and not R2.2 |
 | Sealed capability batch v3 | 0/16 eligible games | Valid negative breadth result; remaining games abstained/errored |
 
 The 0.02 leaderboard score belongs to the older broad-policy submission.  It
@@ -27,10 +31,10 @@ Likewise, the 16/25 development sweep demonstrates that repository mechanisms
 can execute many public level-1 solutions, but it does not establish generic
 transfer: those games were consumed during development.
 
-## Current winner
+## Frozen PCW v1.16 comparison
 
-The behavioral winner and canonical `main` baseline is
-`prospective-control-v1.16`, runnable through `reflector2-workspace`.
+The winner in this historical comparison was `prospective-control-v1.16`,
+run through the historical `reflector2-workspace` entry point.
 
 | Arm | Game | Levels | Actions | Outcome |
 |---|---|---:|---:|---|
@@ -56,10 +60,10 @@ counterfactual branches.  Support authority, context, transport, initial-state,
 and replay gates all passed.  This makes it a real causal result, but still a
 single public development-game result.
 
-## Current-main game matrix
+## Frozen PCW v1.16 game matrix
 
 `L1@38` means one completed level in 38 actions. `L0@64` means no completed
-level at the action cap. `-` means the exact frozen current-main solver has not
+level at the action cap. `-` means the exact frozen PCW v1.16 solver has not
 produced a valid measured result for that game. Untested cells are never zero.
 
 | Game | PCW v1.16 shared | PCW v1.16 R2-only |
@@ -95,7 +99,7 @@ produced a valid measured result for that game. Untested cells are never zero.
 This matrix records the broadest exact-replay development sweep,
 `online-capability-registry-development-v0`.  It is a capability inventory and
 regression target, **not** a held-out score and **not** evidence that the current
-main solver reproduces these wins.
+R2.2 runtime reproduces these wins.
 
 | Game | Levels/actions | Exact replay |
 |---|---:|:---:|
