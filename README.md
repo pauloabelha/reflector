@@ -1,10 +1,34 @@
 # Reflector II
 
-**An ARC-AGI-3 agent in which a model can suggest an explanation, but a controller must ground it, choose one action, and check what actually happened.**
+**What if an agent had to test its theory of the game before relying on it?**
 
-The current runtime is **R2.2**. R2.3 is an experimental planning backend, not a new baseline.
+Reflector II plays ARC-AGI-3 by testing explanations about how a game works.
+A vision model might suggest that two pieces are supposed to fit together.
+The controller has to identify the pieces, measure whether they are getting
+closer to a fit, and check what a move actually changes.
 
-[What the agent does](#what-the-agent-does) · [What happened in AR25](#what-happened-in-ar25) · [Inspect it locally](#inspect-it-locally)
+## What's different
+
+In a direct vision-model player, the model sees the grid and picks the next
+move. In Reflector II, **the model proposes what might be true; the game
+provides the evidence.** The controller turns a proposal into a prediction it
+can check against the next frame. It can use a move to test an uncertain
+mechanism. If the game contradicts the prediction, the explanation can lose
+its authority over later moves.
+
+That distinction matters for planning, too. A proposed route can justify
+only the first validated move. Once the next frame arrives, the controller
+has to decide again. Even a schema carried over from a previous level starts
+without evidence in the new one.
+
+**Evidence so far:** R2 repeatedly cleared level 1 of AR25, a public
+development game. Adding a planner did not improve the score in the
+[matched AR25 runs](#what-happened-in-ar25). Generalization to unseen games
+remains unproven.
+
+The current runtime is **R2.2**. R2.3 is an experimental planning backend.
+
+[Follow one move](#what-the-agent-does) · [Results](#what-happened-in-ar25) · [Run it locally](#inspect-it-locally)
 
 ## What the agent does
 
@@ -20,10 +44,9 @@ not tell R2 which key to press. The controller has to bind both roles,
 find evidence connecting an action to that change, and compare the actual
 successor with its prediction.
 
-A planner can propose a route, but only the first validated action can run.
-The rest of the route loses authority when the environment returns a new
-observation. A prediction stays a prediction until the game settles it.
-The model's scratchpad is never evidence by itself.
+The next frame can support or contradict that action's prediction. The
+controller records that outcome separately from the model's explanation, so
+you can inspect what the model guessed and what the game actually confirmed.
 
 ## What happened in AR25
 
